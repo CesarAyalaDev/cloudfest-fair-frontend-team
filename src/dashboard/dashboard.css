@@ -1,0 +1,34 @@
+/**
+ * Dashboard React Component Styles
+ */
+
+.fair-security-dashboard-app {
+  max-width: 1400px;
+}
+
+.activity-item {
+  display: flex;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f1;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-time {
+  color: #646970;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.activity-message {
+  color: #1d2327;
+  flex: 1;
+}
+
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}

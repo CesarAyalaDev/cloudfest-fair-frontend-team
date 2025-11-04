@@ -1,0 +1,59 @@
+/**
+ * Vulnerabilities React Component Styles
+ */
+
+.fair-security-vulnerabilities-app {
+  max-width: 1400px;
+}
+
+.severity-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.severity-critical {
+  background: #d63638;
+  color: #fff;
+}
+
+.severity-high {
+  background: #dba617;
+  color: #fff;
+}
+
+.severity-medium {
+  background: #f0b849;
+  color: #1d2327;
+}
+
+.severity-low {
+  background: #72aee6;
+  color: #fff;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-active {
+  background: #fcf0f1;
+  color: #d63638;
+}
+
+.status-resolved {
+  background: #edfaef;
+  color: #00a32a;
+}
+
+.status-ignored {
+  background: #f6f7f7;
+  color: #646970;
+}

@@ -1,0 +1,28 @@
+/**
+ * Settings React Component Styles
+ */
+
+.fair-security-settings-app {
+  max-width: 1400px;
+}
+
+.fair-settings-form .settings-section {
+  margin-bottom: 30px;
+}
+
+.fair-settings-form .settings-section h2 {
+  margin-top: 30px;
+  margin-bottom: 0;
+}
+
+.fair-settings-form .settings-section:first-of-type h2 {
+  margin-top: 20px;
+}
+
+.fair-settings-form .form-table {
+  background: #fff;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  margin-bottom: 20px;
+}

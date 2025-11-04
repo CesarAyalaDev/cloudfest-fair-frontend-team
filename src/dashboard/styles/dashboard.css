@@ -1,0 +1,720 @@
+/**
+ * Dashboard Styles
+ * Supports both light and dark modes
+ */
+
+/* CSS Variables for theming */
+:root {
+  /* Light mode colors (default) */
+  --dashboard-bg: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+
+  /* Severity colors */
+  --critical: #ef4444;
+  --high: #f97316;
+  --medium: #eab308;
+  --low: #22c55e;
+
+  /* Accent colors */
+  --accent-primary: #3b82f6;
+  --accent-secondary: #8b5cf6;
+
+  /* Status colors */
+  --status-unpatched: #ef4444;
+  --status-patched: #22c55e;
+  --status-mitigated: #eab308;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dashboard-bg: #1a1a1a;
+    --card-bg: #2d2d2d;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: #404040;
+  }
+}
+
+/* Force dark mode class (user preference override) */
+.fair-security-dashboard.dark-mode {
+  --dashboard-bg: #1a1a1a;
+  --card-bg: #2d2d2d;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --border-color: #404040;
+}
+
+/* Force light mode class (user preference override) */
+.fair-security-dashboard.light-mode {
+  --dashboard-bg: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+}
+
+/* Main dashboard container */
+.fair-security-dashboard {
+  background-color: var(--dashboard-bg);
+  color: var(--text-primary);
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* Header */
+.dashboard-header {
+  margin-bottom: 24px;
+}
+
+.dashboard-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+}
+
+.dashboard-intro {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Loading state */
+.dashboard-loading,
+.dashboard-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: var(--text-secondary);
+}
+
+.loading-spinner {
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--accent-primary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Metrics Row */
+.dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* Security Score Card */
+.security-score-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.security-score-card__header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.security-score-card__score {
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.security-score-card__rating {
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.security-score-card__label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.security-score-card__trend-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+/* Score color variations */
+.security-score-card--excellent {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: white;
+}
+
+.security-score-card--excellent .security-score-card__label,
+.security-score-card--excellent .security-score-card__trend-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.security-score-card--good {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+.security-score-card--good .security-score-card__label,
+.security-score-card--good .security-score-card__trend-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.security-score-card--fair {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: white;
+}
+
+.security-score-card--fair .security-score-card__label,
+.security-score-card--fair .security-score-card__trend-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.security-score-card--poor {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.security-score-card--poor .security-score-card__label,
+.security-score-card--poor .security-score-card__trend-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Metric Card */
+.metric-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.metric-card__value {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.metric-card__label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.metric-card__badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+.metric-card__badge--critical {
+  background-color: var(--critical);
+}
+
+.metric-card__badge--high {
+  background-color: var(--high);
+}
+
+.metric-card__badge--medium {
+  background-color: var(--medium);
+}
+
+.metric-card__badge--low {
+  background-color: var(--low);
+}
+
+/* Main Content Area */
+.dashboard-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.dashboard-main__left,
+.dashboard-main__right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Vulnerability Table */
+.vulnerability-table {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.vulnerability-table__header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.vulnerability-table__header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.vulnerability-table__container {
+  overflow-x: auto;
+}
+
+.vulnerability-table__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.vulnerability-table__table thead {
+  background-color: var(--dashboard-bg);
+}
+
+.vulnerability-table__table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.vulnerability-table__table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.vulnerability-table__table th.sortable:hover {
+  color: var(--text-primary);
+}
+
+.sort-indicator {
+  margin-left: 4px;
+}
+
+.vulnerability-table__table tbody tr {
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.vulnerability-table__table tbody tr:hover {
+  background-color: var(--dashboard-bg);
+}
+
+.vulnerability-table__table td {
+  padding: 16px;
+  font-size: 14px;
+}
+
+.plugin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plugin-name {
+  font-weight: 600;
+}
+
+.plugin-version {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.cvss-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  color: white;
+}
+
+.exploit-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+.exploit-badge--critical {
+  background-color: var(--critical);
+}
+
+.exploit-badge--active {
+  background-color: var(--critical);
+}
+
+.exploit-badge--high {
+  background-color: var(--high);
+}
+
+.exploit-badge--medium {
+  background-color: var(--medium);
+}
+
+.exploit-badge--low,
+.exploit-badge--none {
+  background-color: #6b7280;
+}
+
+.date-cell {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+.status-badge--unpatched {
+  background-color: var(--status-unpatched);
+}
+
+.status-badge--patched {
+  background-color: var(--status-patched);
+}
+
+.status-badge--mitigated {
+  background-color: var(--status-mitigated);
+}
+
+.expand-cell {
+  text-align: center;
+  width: 40px;
+}
+
+.expand-icon {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.expanded-details {
+  background-color: var(--dashboard-bg);
+}
+
+.expanded-details td {
+  padding: 0 !important;
+}
+
+.vulnerability-details {
+  padding: 20px;
+}
+
+.vulnerability-details__section {
+  margin-bottom: 16px;
+}
+
+.vulnerability-details__section strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.vulnerability-details__section p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.vulnerability-details__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.vulnerability-details__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vulnerability-details__item strong {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.vulnerability-details__item span,
+.vulnerability-details__item p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.vulnerability-details__item--full {
+  grid-column: 1 / -1;
+}
+
+/* Charts */
+.severity-chart,
+.cvss-heatmap,
+.vulnerability-trend {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.severity-chart__header,
+.cvss-heatmap__header,
+.vulnerability-trend__header {
+  margin-bottom: 16px;
+}
+
+.severity-chart__header h3,
+.cvss-heatmap__header h3,
+.vulnerability-trend__header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.vulnerability-trend__subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.cvss-heatmap__legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.cvss-heatmap__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cvss-heatmap__legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+/* Remediation Guidance */
+.remediation-guidance {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+}
+
+.remediation-guidance__header {
+  margin-bottom: 20px;
+}
+
+.remediation-guidance__header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.remediation-guidance__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.remediation-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--border-color);
+  border-radius: 4px;
+  padding: 16px;
+  transition: all 0.2s ease;
+}
+
+.remediation-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.remediation-card__header {
+  margin-bottom: 12px;
+}
+
+.remediation-card__severity {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.remediation-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.remediation-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.remediation-card__item {
+  font-size: 13px;
+}
+
+.remediation-card__item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.remediation-card__item span,
+.remediation-card__item p {
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.remediation-card__toggle {
+  background: none;
+  border: none;
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.remediation-card__toggle:hover {
+  color: var(--accent-secondary);
+}
+
+.remediation-card__details {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  font-size: 13px;
+}
+
+.remediation-card__details strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.remediation-card__details p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 0;
+}
+
+.action-buttons__button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-buttons__button--update {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+}
+
+.action-buttons__button--update:hover {
+  background-color: var(--dashboard-bg);
+}
+
+.action-buttons__button--deactivate {
+  background-color: var(--critical);
+  color: white;
+}
+
+.action-buttons__button--deactivate:hover {
+  background-color: #dc2626;
+}
+
+/* Responsive Design */
+@media (max-width: 1279px) {
+  .dashboard-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-main {
+    grid-template-columns: 1fr;
+  }
+
+  .remediation-guidance__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .remediation-guidance__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vulnerability-details__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons__button {
+    width: 100%;
+  }
+}
