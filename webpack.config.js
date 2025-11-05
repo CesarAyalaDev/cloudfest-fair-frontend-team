@@ -5,6 +5,7 @@ module.exports = {
     dashboard: './src/dashboard/index.js',
     vulnerabilities: './src/vulnerabilities/index.js',
     settings: './src/settings/index.js',
+    debug: './src/debug/index.js',
   },
   output: {
     path: path.resolve(__dirname, 'build'),

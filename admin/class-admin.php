@@ -79,6 +79,16 @@ class Fair_Security_Dashboard_Admin {
             'fair-security-settings',
             array( $this, 'display_settings_page' )
         );
+
+        // Debug submenu (for development)
+        add_submenu_page(
+            'fair-security-dashboard',
+            __( 'API Debug', 'fair-security-dashboard' ),
+            __( 'API Debug', 'fair-security-dashboard' ),
+            'manage_options',
+            'fair-security-debug',
+            array( $this, 'display_debug_page' )
+        );
     }
 
     /**
@@ -120,6 +130,8 @@ class Fair_Security_Dashboard_Admin {
             $bundle_name = 'vulnerabilities';
         } elseif ( strpos( $hook, 'fair-security-settings' ) !== false ) {
             $bundle_name = 'settings';
+        } elseif ( strpos( $hook, 'fair-security-debug' ) !== false ) {
+            $bundle_name = 'debug';
         }
 
         // Load React bundle if available
@@ -132,13 +144,15 @@ class Fair_Security_Dashboard_Admin {
                 true
             );
 
-            // Localize script for AJAX
+            // Localize script for AJAX and REST API
             wp_localize_script(
                 $this->plugin_name . '-' . $bundle_name,
                 'fairSecurityDashboard',
                 array(
-                    'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-                    'nonce'   => wp_create_nonce( 'fair_security_dashboard_nonce' ),
+                    'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
+                    'nonce'     => wp_create_nonce( 'fair_security_dashboard_nonce' ),
+                    'restUrl'   => rest_url( 'fair-security/v1' ),
+                    'restNonce' => wp_create_nonce( 'wp_rest' ),
                 )
             );
         }
@@ -163,5 +177,12 @@ class Fair_Security_Dashboard_Admin {
      */
     public function display_settings_page() {
         require_once FAIR_SECURITY_DASHBOARD_PATH . 'admin/views/settings.php';
+    }
+
+    /**
+     * Display the debug page.
+     */
+    public function display_debug_page() {
+        require_once FAIR_SECURITY_DASHBOARD_PATH . 'admin/views/debug.php';
     }
 }

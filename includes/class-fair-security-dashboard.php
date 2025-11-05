@@ -40,6 +40,7 @@ class Fair_Security_Dashboard {
 
         $this->load_dependencies();
         $this->define_admin_hooks();
+        $this->define_rest_api_hooks();
     }
 
     /**
@@ -51,6 +52,9 @@ class Fair_Security_Dashboard {
 
         // Load admin-specific functionality
         require_once FAIR_SECURITY_DASHBOARD_PATH . 'admin/class-admin.php';
+
+        // Load REST API functionality
+        require_once FAIR_SECURITY_DASHBOARD_PATH . 'includes/class-rest-api.php';
 
         // Load API integration classes (for future use)
         // require_once FAIR_SECURITY_DASHBOARD_PATH . 'includes/class-patchstack-api.php';
@@ -74,6 +78,16 @@ class Fair_Security_Dashboard {
 
         // AJAX handlers (for future use)
         // $this->loader->add_action( 'wp_ajax_fair_check_vulnerabilities', $plugin_admin, 'ajax_check_vulnerabilities' );
+    }
+
+    /**
+     * Register all hooks related to the REST API functionality.
+     */
+    private function define_rest_api_hooks() {
+        $plugin_rest_api = new Fair_Security_Dashboard_REST_API();
+
+        // Register REST API routes
+        $this->loader->add_action( 'rest_api_init', $plugin_rest_api, 'register_routes' );
     }
 
     /**
