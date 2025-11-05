@@ -1,0 +1,223 @@
+.fair-debug-container {
+  max-width: 1400px;
+  margin: 20px 0;
+}
+
+.debug-header {
+  margin-bottom: 20px;
+}
+
+.debug-header h2 {
+  margin-bottom: 5px;
+}
+
+.debug-header p {
+  margin: 0;
+  color: #666;
+}
+
+.debug-header code {
+  background: #f0f0f1;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.debug-info-panel {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-left: 4px solid #2271b1;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.debug-info-panel h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.debug-info-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.debug-info-table td {
+  padding: 8px 0;
+}
+
+.debug-info-table td:first-child {
+  width: 150px;
+}
+
+.debug-info-table code {
+  background: #f0f0f1;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.debug-actions {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.debug-timing {
+  background: #f0f6fc;
+  border: 1px solid #c3c4c7;
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  border-radius: 3px;
+}
+
+.debug-results {
+  margin-top: 20px;
+}
+
+.debug-summary {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 3px;
+}
+
+.debug-summary h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.stat-card {
+  background: #f6f7f7;
+  padding: 15px;
+  border-radius: 3px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2271b1;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.debug-plugin-list {
+  background: #fff;
+  padding: 20px;
+  border: 1px solid #c3c4c7;
+  margin-bottom: 20px;
+  border-radius: 3px;
+}
+
+.debug-plugin-list h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.debug-plugin-list table {
+  margin-top: 0;
+}
+
+.plugin-status {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-right: 5px;
+}
+
+.plugin-status.active {
+  background: #00a32a;
+  color: #fff;
+}
+
+.plugin-status.inactive {
+  background: #dcdcde;
+  color: #50575e;
+}
+
+.plugin-status.network {
+  background: #2271b1;
+  color: #fff;
+}
+
+.debug-raw-response {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 3px;
+}
+
+.debug-raw-response h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.debug-raw-response pre {
+  background: #282c34;
+  color: #abb2bf;
+  padding: 15px;
+  border-radius: 3px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.debug-single-plugin {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 3px;
+}
+
+.debug-single-plugin h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.debug-single-plugin h4 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.plugin-details .form-table {
+  margin-top: 0;
+}
+
+.plugin-details .form-table th {
+  width: 200px;
+}
+
+.plugin-details pre {
+  background: #282c34;
+  color: #abb2bf;
+  padding: 15px;
+  border-radius: 3px;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.notice {
+  margin: 15px 0;
+}
